@@ -54,18 +54,17 @@ dismissed when new commits are pushed.
 
 ## Review
 
-Put the review caller and its three files in the **initial commit**, copied
-from an onboarded repository (agent-board or this one) and adapted:
+Put the review caller and its three files in the **initial commit**, using
+this repository as an example:
 
 - `.github/workflows/review.yml`, calling
   `cgwalters-forge/actions/.github/workflows/cgwalters-review.yml` at the
-  commit the other repositories pin;
+  same reviewed commit this repository pins;
 - `workflow/review.toml` and `workflow/review-command.toml`, with `repos`
   naming this repository;
-- `workflow/review.md`, whose opening says what this repository's changes
-  can affect, so the reviewer knows what to weigh. A repository with
-  dependency manifests keeps the paragraph on manifest and lockfile changes
-  as supply-chain changes.
+- a nonblank `workflow/review.md` with a `Merge policy` section saying who
+  merges after review, and any checks specific to the repository. The wrapper
+  puts the pinned shared task from tracker first; don't copy it into this file.
 
 The first push to an empty repository is not a pull request, so the review
 is in place before the ruleset first applies. Added later, the onboarding
